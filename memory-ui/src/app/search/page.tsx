@@ -218,6 +218,10 @@ export default function SearchPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onFocus={() => setShowHistory(true)}
+                onBlur={() => {
+                  // 延迟隐藏，以便用户可以点击历史记录项
+                  setTimeout(() => setShowHistory(false), 200);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     setShowHistory(false);

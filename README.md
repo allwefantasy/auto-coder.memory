@@ -200,7 +200,7 @@ MEMORY_RELOAD=true uv run autocoder-memory
 测试:
 
 ```
-MEMORY_RELOAD=true MEMORY_MODEL=v3_chat  uv run autocoder-memory
+MEMORY_MODEL=v3_chat  uv run autocoder-memory
 
 echo "正在搜索..."
 curl -s -X POST http://localhost:8080/api/v2/memories/search \
