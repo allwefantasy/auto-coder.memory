@@ -9,7 +9,7 @@ authors = [
 requires-python = "==3.10.11"
 dependencies = [    
     "python-dotenv>=1.0.0",
-    "auto-coder>=0.1.296"    
+    "auto-coder>=2.0.29"    
 ]
 
 [project.optional-dependencies]
