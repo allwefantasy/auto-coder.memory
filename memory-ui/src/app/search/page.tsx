@@ -314,7 +314,7 @@ export default function SearchPage() {
         </div>
 
         {/* Search Result */}
-        {(result || streamContent) && (
+        {(result || streamContent || isStreaming) && (
           <div className="card p-6 animate-fade-in">
             <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <Lightbulb className="w-5 h-5 text-[var(--color-text-primary)]" />
@@ -326,15 +326,54 @@ export default function SearchPage() {
                 </span>
               )}
             </h3>
-            
-            <div className="search-highlight mb-6">
-              <div className="prose whitespace-pre-wrap">
-                {result?.content || streamContent || '未找到相关信息'}
-                {isStreaming && (
-                  <span className="inline-block w-2 h-5 bg-[var(--color-primary)] ml-0.5 animate-blink" />
+
+            {/* 思考过程折叠框 - 流式开始时立刻显示 */}
+            {(isStreaming || reasoningContent) && (
+              <div className="mb-4 border border-[var(--color-border)] rounded-lg overflow-hidden">
+                <button
+                  onClick={() => setIsReasoningExpanded(!isReasoningExpanded)}
+                  className="w-full px-4 py-3 flex items-center gap-2 bg-[var(--color-bg-tertiary)] hover:bg-[var(--color-border)] transition-colors text-left"
+                >
+                  {isReasoningExpanded ? (
+                    <ChevronDown className="w-4 h-4 text-[var(--color-text-muted)]" />
+                  ) : (
+                    <ChevronRight className="w-4 h-4 text-[var(--color-text-muted)]" />
+                  )}
+                  <Brain className="w-4 h-4 text-[var(--color-text-secondary)]" />
+                  <span className="text-sm font-medium text-[var(--color-text-secondary)]">
+                    思考过程
+                  </span>
+                  {isStreaming && (
+                    <span className="text-xs text-[var(--color-text-muted)] ml-auto flex items-center gap-1">
+                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+                      思考中...
+                    </span>
+                  )}
+                </button>
+                {isReasoningExpanded && (
+                  <div className="px-4 py-3 bg-[var(--color-bg-secondary)] border-t border-[var(--color-border)]">
+                    <div className="text-sm text-[var(--color-text-muted)] whitespace-pre-wrap font-mono leading-relaxed max-h-64 overflow-y-auto">
+                      {reasoningContent || (isStreaming ? '等待思考内容...' : '')}
+                      {isStreaming && (
+                        <span className="inline-block w-1.5 h-4 bg-blue-500 ml-0.5 animate-blink" />
+                      )}
+                    </div>
+                  </div>
                 )}
               </div>
-            </div>
+            )}
+            
+            {/* 回答内容 - 只在有内容时显示 */}
+            {(result?.content || streamContent) && (
+              <div className="search-highlight mb-6">
+                <div className="prose whitespace-pre-wrap">
+                  {result?.content || streamContent}
+                  {isStreaming && streamContent && (
+                    <span className="inline-block w-2 h-5 bg-[var(--color-primary)] ml-0.5 animate-blink" />
+                  )}
+                </div>
+              </div>
+            )}
 
             {result && (
               <>
@@ -395,15 +434,15 @@ export default function SearchPage() {
           </div>
         )}
 
-        {/* Loading State */}
-        {searching && !streamContent && (
+        {/* Loading State - 只在非流式搜索时显示 */}
+        {searching && !isStreaming && !streamContent && (
           <div className="card p-12">
             <Loading size="lg" text="正在搜索并生成答案..." />
           </div>
         )}
 
         {/* Empty State */}
-        {!searching && !result && !streamContent && (
+        {!searching && !result && !streamContent && !isStreaming && (
           <EmptyState
             icon={<Search className="w-8 h-8" />}
             title="开始搜索"
