@@ -138,9 +138,9 @@ print(response.json())
 
 ## 下一步
 
-- 📖 阅读完整的 [API 参考文档](./api-reference.md)
-- 🔧 了解更多 [配置选项](./api-reference.md#配置参考)
-- 🚀 探索 [高级用例](./api-reference.md#完整示例)
+- 📖 阅读完整的 [API 参考文档](./docs/api-reference.md)
+- 🔧 了解更多 [配置选项](./docs/api-reference.md#配置参考)
+- 🚀 探索 [高级用例](./docs/api-reference.md#完整示例)
 
 ## 常见问题
 
