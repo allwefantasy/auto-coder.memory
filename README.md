@@ -1,103 +1,68 @@
-# AutoCoder Memory
+# AutoCoder Memory 快速入门
 
-[MemMachine API](https://docs.memmachine.ai/api-reference/) 兼容实现，使用 [auto-coder](https://github.com/allwefantasy/auto-coder) RAG 后端进行语义搜索。
+本指南帮助你在 5 分钟内启动并运行 AutoCoder Memory 服务。
 
-## 特性
+## 前置要求
 
-- **完整的 MemMachine API 兼容**：实现所有 REST 接口
-- **基于文件系统的存储**：Project = 目录，Memory = JSON 文件
-- **auto-coder RAG 搜索**：使用 LongContextRAG 进行语义搜索
-- **流式响应支持**：搜索结果支持 Server-Sent Events 流式返回
+- Python 3.10.11
+- [uv](https://github.com/astral-sh/uv) 包管理器
+- 一个 LLM API Key（如 DeepSeek、OpenAI 等）
 
-## 安装
+## 第一步：安装
 
 ```bash
-# 使用 uv 安装依赖
-uv sync
+# 克隆项目（如果还没有）
+cd /path/to/auto-coder.memory
 
-# 或使用 pip
-pip install -e .
+# 安装依赖
+uv sync
 ```
 
-## 快速开始
+## 第二步：配置模型
 
-### 1. 配置模型
-
-创建 `models.json` 配置文件：
+创建 `models.json` 文件：
 
 ```json
-{
-  "models": [
-    {
-      "name": "deepseek-chat",
-      "model_type": "saas/openai",
-      "base_url": "https://api.deepseek.com/v1",
-      "api_key": "your-api-key",
-      "model_name": "deepseek-chat",
-      "is_reasoning": false,
-      "max_output_tokens": 8096
-    }
-  ]
-}
+[
+  {
+    "name": "v3_chat",
+    "description": "Auto created By InfiniSynapse",
+    "model_name": "deepseek-v3-1-terminus",
+    "model_type": "saas/openai",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3",    
+    "is_reasoning": true,
+    "input_price": 4.0,
+    "output_price": 12.0,
+    "max_output_tokens": 8096,
+    "context_window": 131072,    
+    "api_key": "xxxx"    
+  }
+]
 ```
 
-### 2. 配置环境变量
 
-创建 `.env` 文件：
+## 第三步：启动服务
 
 ```bash
-MEMORY_HOST=0.0.0.0
-MEMORY_PORT=8080
-MEMORY_DATA_ROOT=./data
-MEMORY_MODEL=deepseek-chat
-MEMORY_MODEL_FILE=./models.json
-MEMORY_LOG_LEVEL=info
+# 设置环境变量
+export MEMORY_MODEL_FILE=./models.json
+
+# 启动服务
+MEMORY_MODEL=v3_chat  uv run autocoder-memory
 ```
 
-### 3. 启动服务
+服务启动后，访问 http://localhost:8080/docs 查看 API 文档。
 
-```bash
-# 使用 uv 运行
-uv run autocoder-memory
+## 启动Web UI
 
-# 或直接运行
-python -m autocoder_memory.main
 ```
+cd memory-ui
+npm install
+npm run dev
+```
+现在可以访问 http://localhost:3000 查看 Web UI。
 
-服务将在 http://localhost:8080 启动。
-
-## API 接口
-
-### 项目管理
-
-| 接口 | 方法 | 路径 | 说明 |
-|-----|-----|------|------|
-| Create Project | POST | `/api/v2/projects` | 创建项目 |
-| Get Project | POST | `/api/v2/projects/get` | 获取项目信息 |
-| List Projects | POST | `/api/v2/projects/list` | 列出项目 |
-| Delete Project | POST | `/api/v2/projects/delete` | 删除项目 |
-| Get Episode Count | POST | `/api/v2/projects/count` | 获取情景记忆数量 |
-
-### 记忆操作
-
-| 接口 | 方法 | 路径 | 说明 |
-|-----|-----|------|------|
-| Add Memories | POST | `/api/v2/memories` | 添加记忆 |
-| Add Episodic Memories | POST | `/api/v2/memories/episodic` | 添加情景记忆 |
-| Add Semantic Memories | POST | `/api/v2/memories/semantic` | 添加语义记忆 |
-| Search Memories | POST | `/api/v2/memories/search` | 搜索记忆 |
-| List Memories | POST | `/api/v2/memories/list` | 列出记忆 |
-| Delete Episodic Memory | POST | `/api/v2/memories/episodic/delete` | 删除情景记忆 |
-| Delete Semantic Memory | POST | `/api/v2/memories/semantic/delete` | 删除语义记忆 |
-
-### 系统接口
-
-| 接口 | 方法 | 路径 | 说明 |
-|-----|-----|------|------|
-| Health Check | GET | `/health` | 健康检查 |
-| Metrics | GET | `/metrics` | 服务指标 |
-
-## 使用示例
+## 使用 API
 
 ### 创建项目
 
@@ -105,9 +70,9 @@ python -m autocoder_memory.main
 curl -X POST http://localhost:8080/api/v2/projects \
   -H "Content-Type: application/json" \
   -d '{
-    "org_id": "my-org",
-    "project_id": "my-project",
-    "description": "My first project"
+    "org_id": "demo",
+    "project_id": "my-memories",
+    "description": "我的记忆库"
   }'
 ```
 
@@ -117,13 +82,12 @@ curl -X POST http://localhost:8080/api/v2/projects \
 curl -X POST http://localhost:8080/api/v2/memories/episodic \
   -H "Content-Type: application/json" \
   -d '{
-    "org_id": "my-org",
-    "project_id": "my-project",
+    "org_id": "demo",
+    "project_id": "my-memories",
     "memories": [
-      {
-        "content": "用户喜欢使用 Python 进行开发",
-        "metadata": {"source": "conversation"}
-      }
+      {"content": "用户喜欢喝咖啡，特别是拿铁"},
+      {"content": "用户的生日是 5 月 20 日"},
+      {"content": "用户是一名软件工程师，主要使用 Python"}
     ]
   }'
 ```
@@ -134,105 +98,61 @@ curl -X POST http://localhost:8080/api/v2/memories/episodic \
 curl -X POST http://localhost:8080/api/v2/memories/search \
   -H "Content-Type: application/json" \
   -d '{
-    "org_id": "my-org",
-    "project_id": "my-project",
-    "query": "用户喜欢什么编程语言？"
+    "org_id": "demo",
+    "project_id": "my-memories",
+    "query": "用户的职业是什么？"
   }'
 ```
 
-### 流式搜索
+## 使用 Python 客户端
 
-```bash
-curl -X POST http://localhost:8080/api/v2/memories/search \
-  -H "Content-Type: application/json" \
-  -d '{
-    "org_id": "my-org",
-    "project_id": "my-project",
-    "query": "用户的偏好是什么？",
-    "stream": true
-  }'
+```python
+import requests
+
+BASE_URL = "http://localhost:8080"
+
+# 创建项目
+requests.post(f"{BASE_URL}/api/v2/projects", json={
+    "org_id": "demo",
+    "project_id": "test",
+    "description": "测试项目"
+})
+
+# 添加记忆
+requests.post(f"{BASE_URL}/api/v2/memories/episodic", json={
+    "org_id": "demo",
+    "project_id": "test",
+    "memories": [
+        {"content": "这是一条测试记忆"}
+    ]
+})
+
+# 搜索
+response = requests.post(f"{BASE_URL}/api/v2/memories/search", json={
+    "org_id": "demo",
+    "project_id": "test",
+    "query": "有什么记忆？"
+})
+print(response.json())
 ```
 
-## 数据存储结构
+## 下一步
 
-```
-data/
-└── {org_id}/
-    └── {project_id}/
-        ├── .meta.json          # 项目元数据
-        ├── episodic/           # 情景记忆
-        │   ├── {uuid}.json
-        │   └── ...
-        └── semantic/           # 语义记忆
-            ├── {uuid}.json
-            └── ...
-```
+- 📖 阅读完整的 [API 参考文档](./api-reference.md)
+- 🔧 了解更多 [配置选项](./api-reference.md#配置参考)
+- 🚀 探索 [高级用例](./api-reference.md#完整示例)
 
-## 配置选项
+## 常见问题
 
-| 环境变量 | 默认值 | 说明 |
-|---------|-------|------|
-| `MEMORY_HOST` | `0.0.0.0` | 服务监听地址 |
-| `MEMORY_PORT` | `8080` | 服务端口 |
-| `MEMORY_DATA_ROOT` | `./data` | 数据存储根目录 |
-| `MEMORY_MODEL` | `deepseek-chat` | 主模型名称 |
-| `MEMORY_MODEL_FILE` | - | models.json 配置文件路径 |
-| `MEMORY_EMB_MODEL` | - | 嵌入模型（启用 hybrid_index 时必填） |
-| `MEMORY_RAG_CONTEXT_WINDOW_LIMIT` | `120000` | 上下文窗口限制 |
-| `MEMORY_FULL_TEXT_RATIO` | `0.7` | 全文区占比 |
-| `MEMORY_SEGMENT_RATIO` | `0.2` | 分段区占比 |
-| `MEMORY_ENABLE_HYBRID_INDEX` | `false` | 是否启用混合索引 |
-| `MEMORY_API_KEY` | - | API 访问密钥（可选） |
+### Q: 搜索功能返回 503 错误？
 
-## 开发
+确保已正确配置 `MEMORY_MODEL_FILE` 环境变量，并且 `models.json` 文件存在且格式正确。
 
-```bash
-# 安装开发依赖
-uv sync --dev
+### Q: 如何更换模型？
 
-# 运行测试
-uv run pytest
+修改 `models.json` 中的配置，或设置 `MEMORY_MODEL` 环境变量为其他模型名称。
 
-# 开发模式运行（自动重载）
-MEMORY_RELOAD=true uv run autocoder-memory
-```
+### Q: 数据存储在哪里？
 
-测试:
-
-```
-MEMORY_MODEL=v3_chat  uv run autocoder-memory
-
-echo "正在搜索..."
-curl -s -X POST http://localhost:8080/api/v2/memories/search \
-  -H "Content-Type: application/json" \
-  -d '{
-    "org_id": "test-org",
-    "project_id": "search-test",
-    "query": "张三会哪些编程语言？"
-  }' | python -m json.tool
-
-# 测试另一个查询
-echo "查询1: 张三最近在研究什么？"
-curl -s -X POST http://localhost:8080/api/v2/memories/search \
-  -H "Content-Type: application/json" \
-  -d '{
-    "org_id": "test-org",
-    "project_id": "search-test",
-    "query": "张三最近在研究什么技术？"
-  }' | python -c "import sys,json; d=json.load(sys.stdin); print('答案:', d.get('content',''))"
-
-echo ""
-echo "查询2: 张三的联系方式"
-curl -s -X POST http://localhost:8080/api/v2/memories/search \
-  -H "Content-Type: application/json" \
-  -d '{
-    "org_id": "test-org",
-    "project_id": "search-test",
-    "query": "张三的联系方式是什么？"
-  }' | python -c "import sys,json; d=json.load(sys.stdin); print('答案:', d.get('content',''))"  
-```
-
-## 许可证
-
-MIT License
+默认存储在 `./data` 目录，可以通过 `MEMORY_DATA_ROOT` 环境变量修改。
 

@@ -49,7 +49,7 @@ uv sync
 export MEMORY_MODEL_FILE=./models.json
 
 # 启动服务
-MEMORY_RELOAD=true MEMORY_MODEL=v3_chat  uv run autocoder-memory
+MEMORY_MODEL=v3_chat  uv run autocoder-memory
 ```
 
 服务启动后，访问 http://localhost:8080/docs 查看 API 文档。
