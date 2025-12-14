@@ -11,3 +11,13 @@
 *.pyc
 __pycache__/
 data/test-org/search-test/.cache/
+
+# memory-ui (Next.js)
+memory-ui/node_modules/
+memory-ui/.next/
+memory-ui/out/
+memory-ui/.env.local
+memory-ui/.env*.local
+memory-ui/npm-debug.log*
+memory-ui/yarn-debug.log*
+memory-ui/yarn-error.log*
