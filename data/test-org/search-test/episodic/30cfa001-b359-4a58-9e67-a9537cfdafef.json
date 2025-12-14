@@ -1,0 +1,9 @@
+{
+  "id": "30cfa001-b359-4a58-9e67-a9537cfdafef",
+  "content": "张三的邮箱是zhangsan@example.com，电话是13800138000",
+  "timestamp": "2025-12-14T17:57:06.349766",
+  "metadata": {
+    "source": "contact"
+  },
+  "type": "episodic"
+}

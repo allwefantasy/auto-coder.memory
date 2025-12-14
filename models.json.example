@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "name": "deepseek-chat",
+      "model_type": "saas/openai",
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key": "your-deepseek-api-key",
+      "model_name": "deepseek-chat",
+      "is_reasoning": false,
+      "max_output_tokens": 8096,
+      "input_price": 0.14,
+      "output_price": 0.28
+    },
+    {
+      "name": "qwen-turbo",
+      "model_type": "saas/openai",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "api_key": "your-qwen-api-key",
+      "model_name": "qwen-turbo",
+      "is_reasoning": false,
+      "max_output_tokens": 8096
+    },
+    {
+      "name": "gpt-4o",
+      "model_type": "saas/openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key": "your-openai-api-key",
+      "model_name": "gpt-4o",
+      "is_reasoning": false,
+      "max_output_tokens": 16384
+    },
+    {
+      "name": "text-embedding-3-small",
+      "model_type": "saas/openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key": "your-openai-api-key",
+      "model_name": "text-embedding-3-small",
+      "is_reasoning": false
+    }
+  ]
+}
+
