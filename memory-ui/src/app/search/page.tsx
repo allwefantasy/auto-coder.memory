@@ -14,7 +14,10 @@ import {
   FileText,
   Lightbulb,
   History,
-  X
+  X,
+  Brain,
+  ChevronDown,
+  ChevronRight
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import type { Project, SearchResponse } from '@/lib/types';
@@ -40,6 +43,8 @@ export default function SearchPage() {
   const [streamContent, setStreamContent] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
   const [streamMeta, setStreamMeta] = useState<{ input_tokens?: number; generated_tokens?: number } | null>(null);
+  const [reasoningContent, setReasoningContent] = useState('');
+  const [isReasoningExpanded, setIsReasoningExpanded] = useState(false);
 
   // History
   const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>([]);
@@ -105,6 +110,8 @@ export default function SearchPage() {
     setStreamContent('');
     setStreamMeta(null);
     setIsStreaming(useStream);
+    setReasoningContent('');
+    setIsReasoningExpanded(false);
 
     // Save to history
     const historyItem: SearchHistoryItem = {
@@ -135,6 +142,17 @@ export default function SearchPage() {
               setStreamMeta({
                 input_tokens: meta.input_tokens as number,
                 generated_tokens: meta.generated_tokens as number,
+              });
+            }
+            // 收集思考内容
+            if (meta && meta.reasoning_content) {
+              setReasoningContent(prev => {
+                const newContent = meta.reasoning_content as string;
+                // 避免重复添加相同的内容
+                if (!prev.includes(newContent)) {
+                  return prev + newContent;
+                }
+                return prev;
               });
             }
           },
