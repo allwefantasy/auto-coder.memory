@@ -246,31 +246,31 @@ export default function ProjectDetailPage() {
 
       <main className="flex-1 max-w-7xl mx-auto px-6 py-8 w-full">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-sm text-[var(--color-text-muted)] mb-6">
-          <Link href="/projects" className="hover:text-[var(--color-text-primary)] transition-colors">
+        <div className="flex items-center gap-2 text-sm text-slate-400 mb-6">
+          <Link href="/projects" className="hover:text-white transition-colors">
             项目
           </Link>
           <span>/</span>
-          <span className="text-[var(--color-text-secondary)]">{orgId}</span>
+          <span className="text-slate-300">{orgId}</span>
           <span>/</span>
-          <span className="text-[var(--color-text-primary)]">{projectId}</span>
+          <span className="text-white">{projectId}</span>
         </div>
 
         {/* Project Header */}
         <div className="card p-6 mb-8">
           <div className="flex items-start justify-between">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-dark)] flex items-center justify-center">
+              <div className="w-14 h-14 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
                 <Brain className="w-7 h-7 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-[var(--color-text-primary)] mb-1">
+                <h1 className="text-2xl font-bold text-white mb-1">
                   {project?.project_id}
                 </h1>
-                <p className="text-[var(--color-text-secondary)] mb-3">
+                <p className="text-slate-300 mb-3">
                   {project?.description || '暂无描述'}
                 </p>
-                <div className="flex items-center gap-4 text-sm text-[var(--color-text-muted)]">
+                <div className="flex items-center gap-4 text-sm text-slate-400">
                   <span className="flex items-center gap-1">
                     <Tag className="w-4 h-4" />
                     {orgId}
@@ -301,14 +301,14 @@ export default function ProjectDetailPage() {
 
         {/* Search Panel */}
         {showSearch && (
-          <div className="card p-6 mb-8 animate-fade-in border-[var(--color-primary)]/30">
-            <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[var(--color-accent)]" />
+          <div className="card p-6 mb-8 animate-fade-in border-white/20">
+            <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-white" />
               智能记忆搜索
             </h3>
             <div className="flex gap-3 mb-4">
               <div className="flex-1 relative">
-                <MessageSquare className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]" />
+                <MessageSquare className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   placeholder="用自然语言描述您想查找的信息..."
@@ -328,22 +328,22 @@ export default function ProjectDetailPage() {
             {searchResult && (
               <div className="mt-6 animate-fade-in">
                 <div className="search-highlight">
-                  <h4 className="text-sm font-medium text-[var(--color-primary)] mb-3 flex items-center gap-2">
+                  <h4 className="text-sm font-medium text-white mb-3 flex items-center gap-2">
                     <Lightbulb className="w-4 h-4" />
                     AI 回答
                   </h4>
-                  <div className="prose text-[var(--color-text-primary)]">
+                  <div className="prose text-white">
                     {searchResult.content || '未找到相关信息'}
                   </div>
                   {searchResult.sources && searchResult.sources.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-[var(--color-border)]">
-                      <span className="text-xs text-[var(--color-text-muted)]">
+                    <div className="mt-4 pt-4 border-t border-slate-700">
+                      <span className="text-xs text-slate-400">
                         来源: {searchResult.sources.length} 条记忆
                       </span>
                     </div>
                   )}
                   {searchResult.usage && (
-                    <div className="mt-2 text-xs text-[var(--color-text-muted)]">
+                    <div className="mt-2 text-xs text-slate-400">
                       消耗 Token: 输入 {searchResult.usage.input_tokens}, 输出 {searchResult.usage.generated_tokens}
                     </div>
                   )}
@@ -361,7 +361,7 @@ export default function ProjectDetailPage() {
 
         {/* Memories Section */}
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-semibold text-[var(--color-text-primary)]">
+          <h2 className="text-xl font-semibold text-white">
             记忆列表
           </h2>
           <div className="flex items-center gap-3">
@@ -408,12 +408,12 @@ export default function ProjectDetailPage() {
                   <div className="flex items-start gap-3 flex-1 min-w-0">
                     <div className={cn(
                       'w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0',
-                      memory.memory_type === 'episodic' ? 'bg-blue-500/20' : 'bg-purple-500/20'
+                      memory.memory_type === 'episodic' ? 'bg-white/10' : 'bg-white/5'
                     )}>
                       {memory.memory_type === 'episodic' ? (
-                        <Brain className="w-5 h-5 text-blue-400" />
+                        <Brain className="w-5 h-5 text-white" />
                       ) : (
-                        <Database className="w-5 h-5 text-purple-400" />
+                        <Database className="w-5 h-5 text-slate-300" />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -433,10 +433,10 @@ export default function ProjectDetailPage() {
                           </span>
                         )}
                       </div>
-                      <p className="text-[var(--color-text-primary)] mb-2">
+                      <p className="text-white mb-2">
                         {memory.content}
                       </p>
-                      <div className="flex items-center gap-4 text-xs text-[var(--color-text-muted)]">
+                      <div className="flex items-center gap-4 text-xs text-slate-400">
                         <span className="font-mono">{memory.id.slice(0, 8)}...</span>
                         {memory.timestamp && (
                           <span className="flex items-center gap-1">
@@ -449,7 +449,7 @@ export default function ProjectDetailPage() {
                   </div>
                   <button
                     onClick={() => setDeleteTarget(memory)}
-                    className="p-2 rounded-lg text-[var(--color-text-muted)] hover:text-red-400 hover:bg-red-500/10 opacity-0 group-hover:opacity-100 transition-all"
+                    className="p-2 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 opacity-0 group-hover:opacity-100 transition-all"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -480,7 +480,7 @@ export default function ProjectDetailPage() {
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-medium text-[var(--color-text-secondary)] mb-1.5 block">
+              <label className="text-sm font-medium text-slate-300 mb-1.5 block">
                 记忆类型
               </label>
               <div className="flex gap-2">
@@ -489,8 +489,8 @@ export default function ProjectDetailPage() {
                   className={cn(
                     'flex-1 px-4 py-3 rounded-lg border flex items-center justify-center gap-2 transition-all',
                     newMemory.type === 'episodic'
-                      ? 'border-blue-500 bg-blue-500/20 text-blue-400'
-                      : 'border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-light)]'
+                      ? 'border-white bg-white/10 text-white'
+                      : 'border-slate-700 text-slate-400 hover:border-slate-600'
                   )}
                 >
                   <Brain className="w-4 h-4" />
@@ -501,8 +501,8 @@ export default function ProjectDetailPage() {
                   className={cn(
                     'flex-1 px-4 py-3 rounded-lg border flex items-center justify-center gap-2 transition-all',
                     newMemory.type === 'semantic'
-                      ? 'border-purple-500 bg-purple-500/20 text-purple-400'
-                      : 'border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-light)]'
+                      ? 'border-white bg-white/10 text-white'
+                      : 'border-slate-700 text-slate-400 hover:border-slate-600'
                   )}
                 >
                   <Database className="w-4 h-4" />
@@ -562,11 +562,11 @@ export default function ProjectDetailPage() {
         size="sm"
       >
         <div className="space-y-4">
-          <p className="text-[var(--color-text-secondary)]">
+          <p className="text-slate-300">
             确定要删除这条记忆吗？此操作无法恢复。
           </p>
           {deleteTarget && (
-            <div className="p-3 rounded-lg bg-[var(--color-bg-tertiary)] text-sm text-[var(--color-text-primary)]">
+            <div className="p-3 rounded-lg bg-[var(--color-bg-tertiary)] text-sm text-white">
               {truncateText(deleteTarget.content, 150)}
             </div>
           )}

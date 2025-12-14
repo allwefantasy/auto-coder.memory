@@ -138,10 +138,10 @@ export default function ProjectsPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-[var(--color-text-primary)] mb-2">
+            <h1 className="text-3xl font-bold text-white mb-2">
               项目管理
             </h1>
-            <p className="text-[var(--color-text-secondary)]">
+            <p className="text-slate-300">
               管理您的记忆项目，每个项目作为独立的记忆命名空间
             </p>
           </div>
@@ -154,7 +154,7 @@ export default function ProjectsPage() {
         {/* Search and Stats */}
         <div className="flex items-center gap-4 mb-6">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="text"
               placeholder="搜索项目..."
@@ -163,8 +163,8 @@ export default function ProjectsPage() {
               className="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm"
             />
           </div>
-          <div className="text-sm text-[var(--color-text-secondary)]">
-            共 <span className="text-[var(--color-primary)] font-medium">{totalProjects}</span> 个项目
+          <div className="text-sm text-slate-400">
+            共 <span className="text-white font-medium">{totalProjects}</span> 个项目
           </div>
         </div>
 
@@ -196,12 +196,12 @@ export default function ProjectsPage() {
                 {/* Organization Header */}
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-8 h-8 rounded-lg bg-[var(--color-bg-tertiary)] flex items-center justify-center">
-                    <Building2 className="w-4 h-4 text-[var(--color-text-muted)]" />
+                    <Building2 className="w-4 h-4 text-slate-400" />
                   </div>
-                  <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
+                  <h2 className="text-lg font-semibold text-white">
                     {org.org_id}
                   </h2>
-                  <span className="text-sm text-[var(--color-text-muted)]">
+                  <span className="text-sm text-slate-400">
                     ({org.projects.length} 个项目)
                   </span>
                 </div>
@@ -216,7 +216,7 @@ export default function ProjectsPage() {
                     >
                       <div className="card card-interactive p-5 h-full">
                         <div className="flex items-start justify-between mb-3">
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-dark)] flex items-center justify-center">
+                          <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
                             <FolderKanban className="w-5 h-5 text-white" />
                           </div>
                           <button
@@ -224,20 +224,20 @@ export default function ProjectsPage() {
                               e.preventDefault();
                               setDeleteTarget({ orgId: project.org_id, projectId: project.project_id });
                             }}
-                            className="p-2 rounded-lg text-[var(--color-text-muted)] hover:text-red-400 hover:bg-red-500/10 opacity-0 group-hover:opacity-100 transition-all"
+                            className="p-2 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 opacity-0 group-hover:opacity-100 transition-all"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
 
-                        <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-1">
+                        <h3 className="text-lg font-semibold text-white mb-1">
                           {project.project_id}
                         </h3>
-                        <p className="text-sm text-[var(--color-text-secondary)] mb-4 line-clamp-2">
+                        <p className="text-sm text-slate-300 mb-4 line-clamp-2">
                           {project.description || '暂无描述'}
                         </p>
 
-                        <div className="flex items-center justify-between text-xs text-[var(--color-text-muted)]">
+                        <div className="flex items-center justify-between text-xs text-slate-400">
                           <div className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
                             {formatDate(project.created_at)}
@@ -302,8 +302,8 @@ export default function ProjectsPage() {
         size="sm"
       >
         <div className="space-y-4">
-          <p className="text-[var(--color-text-secondary)]">
-            确定要删除项目 <span className="text-[var(--color-text-primary)] font-medium">{deleteTarget?.projectId}</span> 吗？
+          <p className="text-slate-300">
+            确定要删除项目 <span className="text-white font-medium">{deleteTarget?.projectId}</span> 吗？
             此操作将删除该项目下的所有记忆数据，且无法恢复。
           </p>
           <div className="flex justify-end gap-3 pt-4">

@@ -173,13 +173,13 @@ export default function SearchPage() {
       <main className="flex-1 max-w-4xl mx-auto px-6 py-12 w-full">
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-accent)] mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 border border-white/20 mb-4">
             <Sparkles className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-[var(--color-text-primary)] mb-3">
+          <h1 className="text-3xl font-bold text-white mb-3">
             智能记忆搜索
           </h1>
-          <p className="text-[var(--color-text-secondary)]">
+          <p className="text-slate-400">
             使用自然语言查询您的记忆库，AI 会理解您的意图并给出精准答案
           </p>
         </div>
@@ -211,7 +211,7 @@ export default function SearchPage() {
           {/* Search Input */}
           <div className="relative">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--color-text-muted)]" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
               <input
                 type="text"
                 placeholder="输入您的问题，例如：用户有什么偏好？"
@@ -233,7 +233,7 @@ export default function SearchPage() {
               {query && (
                 <button
                   onClick={() => setQuery('')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -243,14 +243,14 @@ export default function SearchPage() {
             {/* Search History Dropdown */}
             {showHistory && searchHistory.length > 0 && (
               <div className="absolute top-full left-0 right-0 mt-2 glass rounded-xl shadow-xl z-10 animate-fade-in">
-                <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--color-border)]">
-                  <span className="text-sm text-[var(--color-text-muted)] flex items-center gap-2">
+                <div className="flex items-center justify-between px-4 py-2 border-b border-slate-700">
+                  <span className="text-sm text-slate-400 flex items-center gap-2">
                     <History className="w-4 h-4" />
                     搜索历史
                   </span>
                   <button
                     onClick={clearHistory}
-                    className="text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+                    className="text-xs text-slate-400 hover:text-white"
                   >
                     清除
                   </button>
@@ -262,8 +262,8 @@ export default function SearchPage() {
                       onClick={() => handleHistoryClick(item)}
                       className="w-full px-4 py-2 text-left hover:bg-white/5 transition-colors"
                     >
-                      <div className="text-sm text-[var(--color-text-primary)]">{item.query}</div>
-                      <div className="text-xs text-[var(--color-text-muted)]">
+                      <div className="text-sm text-white">{item.query}</div>
+                      <div className="text-xs text-slate-400">
                         {item.orgId}/{item.projectId}
                       </div>
                     </button>
@@ -289,13 +289,13 @@ export default function SearchPage() {
         {/* Search Result */}
         {(result || streamContent) && (
           <div className="card p-6 animate-fade-in">
-            <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
-              <Lightbulb className="w-5 h-5 text-[var(--color-accent)]" />
+            <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+              <Lightbulb className="w-5 h-5 text-white" />
               AI 回答
             </h3>
             
             <div className="search-highlight mb-6">
-              <div className="prose text-[var(--color-text-primary)] whitespace-pre-wrap">
+              <div className="prose text-white whitespace-pre-wrap">
                 {result?.content || streamContent || '未找到相关信息'}
               </div>
             </div>
@@ -305,14 +305,14 @@ export default function SearchPage() {
                 {/* Sources */}
                 {result.sources && result.sources.length > 0 && (
                   <div className="mb-4">
-                    <h4 className="text-sm font-medium text-[var(--color-text-secondary)] mb-2">
+                    <h4 className="text-sm font-medium text-slate-300 mb-2">
                       引用来源
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {result.sources.map((source, index) => (
                         <span
                           key={index}
-                          className="px-3 py-1 text-xs rounded-full bg-[var(--color-bg-tertiary)] text-[var(--color-text-muted)]"
+                          className="px-3 py-1 text-xs rounded-full bg-[var(--color-bg-tertiary)] text-slate-400"
                         >
                           {source.split('/').pop()}
                         </span>
@@ -324,16 +324,16 @@ export default function SearchPage() {
                 {/* Reasoning */}
                 {result.reasoning && result.reasoning.length > 0 && (
                   <div className="mb-4">
-                    <h4 className="text-sm font-medium text-[var(--color-text-secondary)] mb-2">
+                    <h4 className="text-sm font-medium text-slate-300 mb-2">
                       推理过程
                     </h4>
                     <div className="space-y-1">
                       {result.reasoning.map((step, index) => (
                         <div
                           key={index}
-                          className="text-xs text-[var(--color-text-muted)] flex items-center gap-2"
+                          className="text-xs text-slate-400 flex items-center gap-2"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-white" />
                           {step}
                         </div>
                       ))}
@@ -343,7 +343,7 @@ export default function SearchPage() {
 
                 {/* Usage */}
                 {result.usage && (
-                  <div className="pt-4 border-t border-[var(--color-border)] text-xs text-[var(--color-text-muted)]">
+                  <div className="pt-4 border-t border-slate-700 text-xs text-slate-400">
                     Token 消耗: 输入 {result.usage.input_tokens} / 输出 {result.usage.generated_tokens}
                   </div>
                 )}

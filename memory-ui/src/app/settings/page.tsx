@@ -56,18 +56,18 @@ export default function SettingsPage() {
       <main className="flex-1 max-w-3xl mx-auto px-6 py-8 w-full">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-[var(--color-text-primary)] mb-2 flex items-center gap-3">
-            <Settings className="w-8 h-8 text-[var(--color-primary)]" />
+          <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
+            <Settings className="w-8 h-8 text-white" />
             设置
           </h1>
-          <p className="text-[var(--color-text-secondary)]">
+          <p className="text-slate-400">
             配置 API 连接和其他选项
           </p>
         </div>
 
         {/* API Settings */}
         <div className="card p-6 mb-6">
-          <h2 className="text-lg font-semibold text-[var(--color-text-primary)] mb-6 flex items-center gap-2">
+          <h2 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
             <Server className="w-5 h-5" />
             API 配置
           </h2>
@@ -81,7 +81,7 @@ export default function SettingsPage() {
                 value={apiUrl}
                 onChange={(e) => setApiUrl(e.target.value)}
               />
-              <p className="text-xs text-[var(--color-text-muted)] mt-2">
+              <p className="text-xs text-slate-400 mt-2">
                 Memory 服务的 API 地址，默认为 http://localhost:8080
               </p>
             </div>
@@ -95,7 +95,7 @@ export default function SettingsPage() {
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
               />
-              <p className="text-xs text-[var(--color-text-muted)] mt-2">
+              <p className="text-xs text-slate-400 mt-2">
                 如果服务配置了 MEMORY_API_KEY，请在此输入密钥
               </p>
             </div>
@@ -103,17 +103,17 @@ export default function SettingsPage() {
         </div>
 
         {/* Info Card */}
-        <div className="card p-6 mb-6 border-[var(--color-info)]/30 bg-[var(--color-info)]/5">
+        <div className="card p-6 mb-6 border-white/20 bg-white/5">
           <div className="flex items-start gap-3">
-            <Info className="w-5 h-5 text-[var(--color-info)] flex-shrink-0 mt-0.5" />
+            <Info className="w-5 h-5 text-white flex-shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-medium text-[var(--color-text-primary)] mb-2">
+              <h3 className="font-medium text-white mb-2">
                 环境变量配置
               </h3>
-              <p className="text-sm text-[var(--color-text-secondary)] mb-3">
+              <p className="text-sm text-slate-400 mb-3">
                 您也可以通过环境变量配置 API 连接：
               </p>
-              <code className="block p-3 rounded-lg bg-[var(--color-bg-primary)] text-sm font-mono text-[var(--color-text-secondary)]">
+              <code className="block p-3 rounded-lg bg-[var(--color-bg-primary)] text-sm font-mono text-slate-300">
                 NEXT_PUBLIC_API_URL=http://localhost:8080
                 <br />
                 NEXT_PUBLIC_API_KEY=your-api-key

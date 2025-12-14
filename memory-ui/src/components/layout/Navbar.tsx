@@ -15,17 +15,17 @@ export function Navbar() {
   ];
 
   return (
-    <nav className="glass sticky top-0 z-40 border-b border-[var(--color-border)]">
+    <nav className="glass sticky top-0 z-40 border-b border-slate-700">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-dark)] flex items-center justify-center shadow-lg group-hover:animate-pulse-glow transition-all">
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-white/15 transition-all">
               <Brain className="w-6 h-6 text-white" />
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-semibold text-[var(--color-text-primary)]">Memory Hub</span>
-              <span className="text-xs text-[var(--color-text-muted)]">AutoCoder Memory</span>
+              <span className="text-lg font-semibold text-white">Memory Hub</span>
+              <span className="text-xs text-slate-400">AutoCoder Memory</span>
             </div>
           </Link>
 
@@ -43,8 +43,8 @@ export function Navbar() {
                   className={cn(
                     'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all',
                     isActive
-                      ? 'bg-[var(--color-primary)]/20 text-[var(--color-primary-light)]'
-                      : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-white/5'
+                      ? 'bg-white/10 text-white'
+                      : 'text-slate-400 hover:text-white hover:bg-white/5'
                   )}
                 >
                   <Icon className="w-4 h-4" />
@@ -58,14 +58,14 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/metrics"
-              className="p-2 rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-white/5 transition-all"
+              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-all"
               title="系统指标"
             >
               <Activity className="w-5 h-5" />
             </Link>
             <Link
               href="/settings"
-              className="p-2 rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-white/5 transition-all"
+              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-all"
               title="设置"
             >
               <Settings className="w-5 h-5" />
