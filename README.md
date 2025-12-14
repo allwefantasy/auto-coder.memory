@@ -210,6 +210,26 @@ curl -s -X POST http://localhost:8080/api/v2/memories/search \
     "project_id": "search-test",
     "query": "张三会哪些编程语言？"
   }' | python -m json.tool
+
+# 测试另一个查询
+echo "查询1: 张三最近在研究什么？"
+curl -s -X POST http://localhost:8080/api/v2/memories/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "org_id": "test-org",
+    "project_id": "search-test",
+    "query": "张三最近在研究什么技术？"
+  }' | python -c "import sys,json; d=json.load(sys.stdin); print('答案:', d.get('content',''))"
+
+echo ""
+echo "查询2: 张三的联系方式"
+curl -s -X POST http://localhost:8080/api/v2/memories/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "org_id": "test-org",
+    "project_id": "search-test",
+    "query": "张三的联系方式是什么？"
+  }' | python -c "import sys,json; d=json.load(sys.stdin); print('答案:', d.get('content',''))"  
 ```
 
 ## 许可证

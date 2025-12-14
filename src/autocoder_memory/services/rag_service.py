@@ -6,6 +6,7 @@ RAG Service - RAG 查询服务
 import os
 import hashlib
 import json
+import importlib.resources as resources
 from pathlib import Path
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional, Generator, Tuple
@@ -17,6 +18,34 @@ import byzerllm
 from autocoder.common import AutoCoderArgs
 from autocoder.rag.long_context_rag import LongContextRAG
 from autocoder.common.llms import LLMManager
+from autocoder.rag.variable_holder import VariableHolder
+from tokenizers import Tokenizer
+
+
+def load_tokenizer() -> Optional[str]:
+    """
+    加载默认的 tokenizer
+    参考 autocoder.rag.terminal.bootstrap.load_tokenizer
+    
+    Returns:
+        tokenizer 文件路径，加载失败返回 None
+    """
+    try:
+        # 如果已经加载过，直接返回
+        if VariableHolder.TOKENIZER_PATH and VariableHolder.TOKENIZER_MODEL:
+            return VariableHolder.TOKENIZER_PATH
+        
+        tokenizer_path = str(resources.files("autocoder") / "data" / "tokenizer.json")
+        VariableHolder.TOKENIZER_PATH = tokenizer_path
+        VariableHolder.TOKENIZER_MODEL = Tokenizer.from_file(tokenizer_path)
+        logger.info(f"Tokenizer loaded from: {tokenizer_path}")
+        return tokenizer_path
+    except FileNotFoundError:
+        logger.warning("Default tokenizer not found in autocoder package")
+        return None
+    except Exception as e:
+        logger.warning(f"Failed to load tokenizer: {e}")
+        return None
 
 
 @dataclass
@@ -87,11 +116,19 @@ class RAGService:
         """
         self.data_root = Path(data_root)
         self.config = config
+        
+        # 初始化 tokenizer（参考 bootstrap.py）
+        if not config.tokenizer_path:
+            loaded_path = load_tokenizer()
+            if loaded_path:
+                self.config.tokenizer_path = loaded_path
+        
         self.llm_manager = LLMManager(
             models_json_path=config.model_file if config.model_file else None
         )
         logger.info(f"RAGService initialized with data_root: {self.data_root}")
         logger.info(f"RAG config: model={config.model}, context_window={config.rag_context_window_limit}")
+        logger.info(f"Tokenizer path: {self.config.tokenizer_path}")
     
     def _get_project_path(self, org_id: str, project_id: str) -> str:
         """获取项目完整路径"""

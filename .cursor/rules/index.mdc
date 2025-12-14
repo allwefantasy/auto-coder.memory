@@ -1,0 +1,5 @@
+---
+alwaysApply: true
+---
+
+1. 启动方式为： MEMORY_RELOAD=true MEMORY_MODEL=v3_chat  uv run autocoder-memory

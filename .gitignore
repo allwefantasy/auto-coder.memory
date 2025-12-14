@@ -10,3 +10,4 @@
 .autocoderworkflow
 *.pyc
 __pycache__/
+data/test-org/search-test/.cache/
