@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Modal } from '@/components/ui/Modal';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Loading, Skeleton } from '@/components/ui/Loading';
+import { Skeleton } from '@/components/ui/Loading';
 import { toast } from '@/components/ui/Toaster';
 import { 
   FolderKanban, 
@@ -17,12 +17,10 @@ import {
   Trash2, 
   ChevronRight,
   Building2,
-  Calendar,
-  Brain,
-  Database
+  Calendar
 } from 'lucide-react';
 import { api } from '@/lib/api';
-import { formatDate, cn } from '@/lib/utils';
+import { formatDate } from '@/lib/utils';
 import type { Project } from '@/lib/types';
 
 interface OrganizationProjects {

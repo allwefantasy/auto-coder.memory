@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Zap,
   Database,
-  MessageSquare,
   GitBranch
 } from 'lucide-react';
 import { api } from '@/lib/api';

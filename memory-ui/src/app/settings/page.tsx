@@ -8,7 +8,6 @@ import { toast } from '@/components/ui/Toaster';
 import { 
   Settings, 
   Server, 
-  Key, 
   Save,
   RefreshCw,
   ExternalLink,

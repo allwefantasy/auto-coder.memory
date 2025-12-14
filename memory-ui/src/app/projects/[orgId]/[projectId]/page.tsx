@@ -5,7 +5,6 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
 import { Modal } from '@/components/ui/Modal';
@@ -13,9 +12,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Loading, Skeleton } from '@/components/ui/Loading';
 import { toast } from '@/components/ui/Toaster';
 import { 
-  ArrowLeft,
   Plus,
-  Search,
   Trash2,
   Brain,
   Database,
@@ -24,11 +21,9 @@ import {
   Sparkles,
   Send,
   RefreshCw,
-  Filter,
   ChevronDown,
   BookOpen,
   Lightbulb,
-  GitBranch,
   MessageSquare
 } from 'lucide-react';
 import { api } from '@/lib/api';
@@ -82,7 +77,7 @@ export default function ProjectDetailPage() {
       try {
         const projectData = await api.getProject(orgId, projectId);
         setProject(projectData);
-      } catch (error) {
+      } catch {
         toast('项目不存在或加载失败', 'error');
         router.push('/projects');
       } finally {
@@ -116,14 +111,16 @@ export default function ProjectDetailPage() {
       setTotalMemories(response.total);
       setHasMore(response.has_more);
       setOffset(currentOffset + response.memories.length);
-    } catch (error) {
+    } catch {
       toast('加载记忆失败', 'error');
     } finally {
       setMemoriesLoading(false);
     }
   }, [orgId, projectId, memoryTypeFilter, offset]);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
+    // 注意：这里刻意不把 loadMemories 放进依赖里，否则会因 offset 改变导致反复 reset 拉取
     loadMemories(true);
   }, [orgId, projectId, memoryTypeFilter]);
 

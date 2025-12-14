@@ -11,16 +11,12 @@ import {
   Search, 
   Sparkles, 
   Send, 
-  Brain,
-  Database,
-  Clock,
   FileText,
   Lightbulb,
   History,
   X
 } from 'lucide-react';
 import { api } from '@/lib/api';
-import { cn } from '@/lib/utils';
 import type { Project, SearchResponse } from '@/lib/types';
 
 interface SearchHistoryItem {
