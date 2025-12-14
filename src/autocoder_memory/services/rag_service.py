@@ -174,12 +174,12 @@ class RAGService:
             full_text_ratio=self.config.full_text_ratio,
             segment_ratio=self.config.segment_ratio,
             rag_doc_filter_relevance=self.config.rag_doc_filter_relevance,
-            required_exts=self.config.required_exts,
+            required_exts=self.config.required_exts or "",
             enable_hybrid_index=self.config.enable_hybrid_index,
             disable_auto_window=self.config.disable_auto_window,
             disable_segment_reorder=self.config.disable_segment_reorder,
             model=self.config.model,
-            emb_model=self.config.emb_model,
+            emb_model=self.config.emb_model or "",  # AutoCoderArgs 需要字符串，不能是 None
             product_mode="lite",  # 使用 lite 模式
             model_file=self.config.model_file,
             hybrid_index_max_output_tokens=self.config.hybrid_index_max_output_tokens,

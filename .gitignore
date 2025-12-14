@@ -8,3 +8,5 @@
 .autocoderagents
 .autocoderlinters
 .autocoderworkflow
+*.pyc
+__pycache__/

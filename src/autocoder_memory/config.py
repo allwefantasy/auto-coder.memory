@@ -4,8 +4,36 @@
 """
 
 import os
+from pathlib import Path
 from typing import Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+# models.json 默认搜索路径（按优先级排序）
+DEFAULT_MODEL_FILE_PATHS = [
+    "./models.json",                           # 当前目录
+    "~/.auto-coder/keys/models.json",          # auto-coder 默认配置目录
+    "~/.auto-coder/models.json",               # auto-coder 备选目录
+]
+
+
+def find_model_file() -> Optional[str]:
+    """
+    自动查找 models.json 配置文件
+    
+    按以下顺序搜索:
+    1. 当前目录 ./models.json
+    2. ~/.auto-coder/keys/models.json
+    3. ~/.auto-coder/models.json
+    
+    Returns:
+        找到的文件路径，未找到返回 None
+    """
+    for path in DEFAULT_MODEL_FILE_PATHS:
+        expanded_path = Path(path).expanduser()
+        if expanded_path.exists():
+            return str(expanded_path.resolve())
+    return None
 
 
 class Settings(BaseSettings):
@@ -30,7 +58,7 @@ class Settings(BaseSettings):
     
     # LLM 配置
     model: str = "deepseek-chat"
-    model_file: Optional[str] = None  # models.json 路径
+    model_file: Optional[str] = None  # models.json 路径，不设置时自动搜索
     emb_model: Optional[str] = None
     recall_model: Optional[str] = None
     chunk_model: Optional[str] = None
@@ -61,6 +89,21 @@ class Settings(BaseSettings):
 
 
 def get_settings() -> Settings:
-    """获取配置实例"""
-    return Settings()
+    """
+    获取配置实例
+    
+    如果未显式配置 model_file，会自动搜索以下位置:
+    1. ./models.json
+    2. ~/.auto-coder/keys/models.json
+    3. ~/.auto-coder/models.json
+    """
+    settings = Settings()
+    
+    # 如果未配置 model_file，自动搜索
+    if not settings.model_file:
+        found_path = find_model_file()
+        if found_path:
+            settings.model_file = found_path
+    
+    return settings
 

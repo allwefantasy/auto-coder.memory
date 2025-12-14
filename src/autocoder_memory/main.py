@@ -73,6 +73,7 @@ async def lifespan(app: FastAPI):
     # 初始化 RAG 服务（如果配置了 model_file）
     if settings.model_file and os.path.exists(settings.model_file):
         try:
+            logger.info(f"Found model_file: {settings.model_file}")
             rag_config = create_rag_config(settings)
             app.state.rag_service = RAGService(settings.data_root, rag_config)
             logger.info("RAG service initialized successfully")
@@ -81,8 +82,11 @@ async def lifespan(app: FastAPI):
             logger.warning("Search functionality will be disabled")
             app.state.rag_service = None
     else:
-        logger.warning("model_file not configured, RAG service disabled")
-        logger.warning("To enable search, set MEMORY_MODEL_FILE environment variable")
+        from .config import DEFAULT_MODEL_FILE_PATHS
+        logger.warning("model_file not found, RAG service disabled")
+        logger.warning(f"Searched locations: {DEFAULT_MODEL_FILE_PATHS}")
+        logger.warning("To enable search, create models.json in one of the above locations")
+        logger.warning("Or set MEMORY_MODEL_FILE environment variable")
         app.state.rag_service = None
     
     logger.info("AutoCoder Memory API started successfully")
