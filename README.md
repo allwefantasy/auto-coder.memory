@@ -197,6 +197,21 @@ uv run pytest
 MEMORY_RELOAD=true uv run autocoder-memory
 ```
 
+测试:
+
+```
+MEMORY_RELOAD=true MEMORY_MODEL=v3_chat  uv run autocoder-memory
+
+echo "正在搜索..."
+curl -s -X POST http://localhost:8080/api/v2/memories/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "org_id": "test-org",
+    "project_id": "search-test",
+    "query": "张三会哪些编程语言？"
+  }' | python -m json.tool
+```
+
 ## 许可证
 
 MIT License

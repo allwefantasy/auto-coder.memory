@@ -4,7 +4,7 @@
 
 ## 前置要求
 
-- Python 3.9+
+- Python 3.10.11
 - [uv](https://github.com/astral-sh/uv) 包管理器
 - 一个 LLM API Key（如 DeepSeek、OpenAI 等）
 
@@ -23,19 +23,21 @@ uv sync
 创建 `models.json` 文件：
 
 ```json
-{
-  "models": [
-    {
-      "name": "deepseek-chat",
-      "model_type": "saas/openai",
-      "base_url": "https://api.deepseek.com/v1",
-      "api_key": "sk-your-api-key-here",
-      "model_name": "deepseek-chat",
-      "is_reasoning": false,
-      "max_output_tokens": 8096
-    }
-  ]
-}
+[
+  {
+    "name": "v3_chat",
+    "description": "Auto created By InfiniSynapse",
+    "model_name": "deepseek-v3-1-terminus",
+    "model_type": "saas/openai",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3",    
+    "is_reasoning": true,
+    "input_price": 4.0,
+    "output_price": 12.0,
+    "max_output_tokens": 8096,
+    "context_window": 131072,    
+    "api_key": "xxxx"    
+  }
+]
 ```
 
 > 💡 **提示**: 你也可以使用其他兼容 OpenAI API 的模型服务，如通义千问、GPT-4 等。
@@ -47,7 +49,7 @@ uv sync
 export MEMORY_MODEL_FILE=./models.json
 
 # 启动服务
-uv run autocoder-memory
+MEMORY_RELOAD=true MEMORY_MODEL=v3_chat  uv run autocoder-memory
 ```
 
 服务启动后，访问 http://localhost:8080/docs 查看 API 文档。

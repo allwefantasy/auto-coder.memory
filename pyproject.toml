@@ -6,17 +6,10 @@ readme = "README.md"
 authors = [
     { name = "WilliamZhu", email = "allwefantasy@gmail.com" }
 ]
-requires-python = ">=3.9"
-dependencies = [
-    "fastapi>=0.100.0",
-    "uvicorn[standard]>=0.22.0",
-    "pydantic>=2.0.0",
-    "pydantic-settings>=2.0.0",
-    "aiofiles>=23.0.0",
+requires-python = "==3.10.11"
+dependencies = [    
     "python-dotenv>=1.0.0",
-    "auto-coder>=0.1.296",
-    "byzerllm>=0.1.0",
-    "loguru>=0.7.0",
+    "auto-coder>=0.1.296"    
 ]
 
 [project.optional-dependencies]
