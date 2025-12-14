@@ -63,13 +63,13 @@ class RAGConfig:
     rag_context_window_limit: int = 120000
     full_text_ratio: float = 0.7
     segment_ratio: float = 0.2
-    rag_doc_filter_relevance: int = 2
+    rag_doc_filter_relevance: int = 0
     
     # 索引参数
     enable_hybrid_index: bool = False
     disable_auto_window: bool = False
     disable_segment_reorder: bool = False
-    index_filter_workers: int = 1
+    index_filter_workers: int = 100
     index_filter_file_num: int = 10
     hybrid_index_max_output_tokens: int = 1000000
     
