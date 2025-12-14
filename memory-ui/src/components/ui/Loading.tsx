@@ -19,11 +19,11 @@ export function Loading({ size = 'md', text, className }: LoadingProps) {
     <div className={cn('flex flex-col items-center justify-center gap-3', className)}>
       <div
         className={cn(
-          'rounded-full border-[var(--color-border)] border-t-white animate-spin',
+          'rounded-full border-[var(--color-border)] border-t-[var(--color-primary)] animate-spin',
           sizes[size]
         )}
       />
-      {text && <span className="text-sm text-slate-400">{text}</span>}
+      {text && <span className="text-sm text-[var(--color-text-muted)]">{text}</span>}
     </div>
   );
 }

@@ -168,7 +168,7 @@ class ApiClient {
   }
 
   async searchStream(
-    data: SearchRequest,
+    requestData: SearchRequest,
     onChunk: (chunk: string, meta?: Record<string, unknown>) => void,
     onDone: () => void,
     onError: (error: Error) => void
@@ -185,7 +185,7 @@ class ApiClient {
       const response = await fetch(`${this.baseUrl}/api/v2/memories/search`, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ ...data, stream: true }),
+        body: JSON.stringify({ ...requestData, stream: true }),
       });
 
       if (!response.ok) {
@@ -211,13 +211,18 @@ class ApiClient {
 
         for (const line of lines) {
           if (line.startsWith('data: ')) {
-            const data = line.slice(6);
-            if (data === '[DONE]') {
+            const jsonStr = line.slice(6);
+            if (jsonStr === '[DONE]') {
               onDone();
               return;
             }
             try {
-              const parsed = JSON.parse(data);
+              const parsed = JSON.parse(jsonStr);
+              // 处理后端发送的错误信息
+              if (parsed.error) {
+                onError(new Error(parsed.error));
+                return;
+              }
               onChunk(parsed.chunk || '', parsed.meta);
             } catch {
               // Ignore parse errors

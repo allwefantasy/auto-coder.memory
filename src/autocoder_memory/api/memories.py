@@ -6,6 +6,7 @@ Memory API 路由
 import json
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
+from starlette.concurrency import iterate_in_threadpool
 from typing import List
 
 from ..models.memory import (
@@ -122,12 +123,16 @@ async def search_memories(request: SearchMemoriesRequest, req: Request):
     try:
         if request.stream:
             # 流式返回
+            # 使用 iterate_in_threadpool 在线程池中运行同步迭代器
+            # 这样可以避免阻塞事件循环，实现真正的流式响应
             async def generate():
                 try:
-                    for chunk, meta in rag_service.search_memories_stream(
-                        org_id=request.org_id,
-                        project_id=request.project_id,
-                        query=request.query,
+                    async for chunk, meta in iterate_in_threadpool(
+                        rag_service.search_memories_stream(
+                            org_id=request.org_id,
+                            project_id=request.project_id,
+                            query=request.query,
+                        )
                     ):
                         data = json.dumps(
                             {"chunk": chunk, "meta": meta}, 

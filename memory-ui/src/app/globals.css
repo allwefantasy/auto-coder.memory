@@ -1,34 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  /* 主色调 - 保持简约的白色系 */
-  --color-primary: #ffffff;
-  --color-primary-light: #ffffff;
-  --color-primary-dark: #e5e5e5;
-  
-  /* 强调色 - 使用白色 */
-  --color-accent: #ffffff;
-  --color-accent-light: #ffffff;
-  
-  /* 背景色 */
-  --color-bg-primary: #0f172a;
-  --color-bg-secondary: #1e293b;
-  --color-bg-tertiary: #334155;
-  
-  /* 文本色 - 黑白色调 */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #d1d5db;
-  --color-text-muted: #9ca3af;
-  
-  /* 边框色 */
-  --color-border: #334155;
-  --color-border-light: #475569;
-  
-  /* 状态色 - 简化为白/灰 */
-  --color-success: #ffffff;
-  --color-warning: #d1d5db;
+  /* 主色调 - 黑白为主 */
+  --color-primary: #0f172a;
+  --color-primary-light: #111827;
+  --color-primary-dark: #0b1220;
+
+  /* 强调色 - 保持克制（默认同主色） */
+  --color-accent: #0f172a;
+  --color-accent-light: #111827;
+
+  /* 背景色（浅色系） */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #f1f5f9;
+
+  /* 文本色（黑白系层级） */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748b;
+
+  /* 边框色（浅灰） */
+  --color-border: #e2e8f0;
+  --color-border-light: #cbd5e1;
+
+  /* 状态色（保留少量功能色） */
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
   --color-error: #ef4444;
-  --color-info: #d1d5db;
+  --color-info: #2563eb;
 }
 
 * {
@@ -41,7 +41,7 @@ html {
 
 body {
   font-family: 'Noto Sans SC', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, var(--color-bg-primary) 0%, #1a1f35 50%, var(--color-bg-secondary) 100%);
+  background: var(--color-bg-primary);
   color: var(--color-text-primary);
   min-height: 100vh;
 }
@@ -53,7 +53,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-tertiary);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -119,27 +119,27 @@ body {
 /* 背景装饰 */
 .bg-grid-pattern {
   background-image: 
-    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
 .bg-gradient-radial {
-  background: radial-gradient(ellipse at top right, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
-              radial-gradient(ellipse at bottom left, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+  background: radial-gradient(ellipse at top right, rgba(15, 23, 42, 0.06) 0%, transparent 55%),
+              radial-gradient(ellipse at bottom left, rgba(15, 23, 42, 0.04) 0%, transparent 55%);
 }
 
 /* 玻璃态效果 */
 .glass {
-  background: rgba(30, 41, 59, 0.7);
+  background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .glass-light {
-  background: rgba(51, 65, 85, 0.5);
+  background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.06);
 }
 
 /* 输入框样式 */
@@ -152,8 +152,8 @@ input, textarea, select {
 
 input:focus, textarea:focus, select:focus {
   outline: none;
-  border-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
 }
 
 input::placeholder, textarea::placeholder {
@@ -180,24 +180,24 @@ input::placeholder, textarea::placeholder {
 }
 
 .btn-primary {
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--color-primary);
+  color: #ffffff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #e5e5e5;
+  background: var(--color-primary-light);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
 .btn-secondary {
-  background: var(--color-bg-tertiary);
+  background: #ffffff;
   color: var(--color-text-primary);
   border: 1px solid var(--color-border);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--color-border);
+  background: var(--color-bg-tertiary);
   border-color: var(--color-border-light);
 }
 
@@ -207,7 +207,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(15, 23, 42, 0.05);
   color: var(--color-text-primary);
 }
 
@@ -231,11 +231,11 @@ input::placeholder, textarea::placeholder {
 .card:hover {
   border-color: var(--color-border-light);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
 }
 
 .card-interactive:hover {
-  border-color: #ffffff;
+  border-color: var(--color-primary);
 }
 
 /* 徽章 */
@@ -249,36 +249,36 @@ input::placeholder, textarea::placeholder {
 }
 
 .badge-episodic {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--color-text-primary);
+  border: 1px solid rgba(15, 23, 42, 0.10);
 }
 
 .badge-semantic {
-  background: rgba(255, 255, 255, 0.05);
-  color: #d1d5db;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--color-text-secondary);
+  border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .badge-concept {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--color-text-primary);
 }
 
 .badge-relation {
-  background: rgba(255, 255, 255, 0.08);
-  color: #d1d5db;
+  background: rgba(15, 23, 42, 0.05);
+  color: var(--color-text-secondary);
 }
 
 .badge-rule {
-  background: rgba(255, 255, 255, 0.05);
-  color: #9ca3af;
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--color-text-muted);
 }
 
 /* 搜索结果高亮 */
 .search-highlight {
-  background: rgba(255, 255, 255, 0.05);
-  border-left: 3px solid #ffffff;
+  background: rgba(15, 23, 42, 0.03);
+  border-left: 3px solid var(--color-primary);
   padding: 1rem;
   border-radius: 0 0.5rem 0.5rem 0;
 }
@@ -309,7 +309,7 @@ input::placeholder, textarea::placeholder {
   width: 24px;
   height: 24px;
   border: 3px solid var(--color-border);
-  border-top-color: #ffffff;
+  border-top-color: var(--color-primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -318,6 +318,19 @@ input::placeholder, textarea::placeholder {
   to {
     transform: rotate(360deg);
   }
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
 }
 
 /* Markdown 样式 */

@@ -100,10 +100,9 @@ class RAGService:
     3. 创建 AutoCoderArgs
     4. 生成 rag_build_name
     5. 初始化 LLM (_setup_llm_lite)
-    6. 创建 RAG 实例（LongContextRAG）
+    6. 创建 RAG 实例（LongContextRAG）- 每个 project_path 缓存一个实例
     7. 执行查询 stream_chat_oai
     8. 处理结果
-    9. 清理资源 rag.close()
     """
     
     def __init__(self, data_root: str, config: RAGConfig):
@@ -126,6 +125,13 @@ class RAGService:
         self.llm_manager = LLMManager(
             models_json_path=config.model_file if config.model_file else None
         )
+        
+        # 缓存 LLM 实例（所有项目共享）
+        self._llm: Optional[byzerllm.SimpleByzerLLM] = None
+        
+        # 缓存 RAG 实例：project_path -> LongContextRAG
+        self._rag_cache: Dict[str, LongContextRAG] = {}
+        
         logger.info(f"RAGService initialized with data_root: {self.data_root}")
         logger.info(f"RAG config: model={config.model}, context_window={config.rag_context_window_limit}")
         logger.info(f"Tokenizer path: {self.config.tokenizer_path}")
@@ -160,9 +166,13 @@ class RAGService:
     
     def _setup_llm(self) -> byzerllm.SimpleByzerLLM:
         """
-        设置 LLM（Lite 模式）
+        设置 LLM（Lite 模式）- 使用缓存
         完全复制自 _setup_llm_lite
         """
+        # 如果已有缓存的 LLM，直接返回
+        if self._llm is not None:
+            return self._llm
+        
         # 部署主模型
         llm = self._deploy_simple_llm(self.config.model)
         
@@ -198,7 +208,77 @@ class RAGService:
                     "When enable_hybrid_index is true, an 'emb' model must be specified"
                 )
         
+        # 缓存 LLM 实例
+        self._llm = llm
         return llm
+    
+    def _get_or_create_rag(self, project_path: str) -> LongContextRAG:
+        """
+        获取或创建 RAG 实例（使用缓存）
+        
+        Args:
+            project_path: 项目路径
+            
+        Returns:
+            LongContextRAG 实例
+        """
+        # 如果缓存中已有，直接返回
+        if project_path in self._rag_cache:
+            logger.debug(f"Using cached RAG instance for: {project_path}")
+            return self._rag_cache[project_path]
+        
+        # 创建新的 RAG 实例
+        logger.info(f"Creating new RAG instance for: {project_path}")
+        
+        auto_coder_args = self._create_auto_coder_args(project_path)
+        llm = self._setup_llm()
+        
+        rag = LongContextRAG(
+            llm=llm,
+            args=auto_coder_args,
+            path=project_path,
+            tokenizer_path=self.config.tokenizer_path,
+        )
+        
+        # 缓存实例
+        self._rag_cache[project_path] = rag
+        logger.info(f"RAG instance cached, total cached: {len(self._rag_cache)}")
+        
+        return rag
+    
+    def close_rag(self, org_id: str, project_id: str) -> bool:
+        """
+        关闭并移除指定项目的 RAG 实例
+        
+        Args:
+            org_id: 组织 ID
+            project_id: 项目 ID
+            
+        Returns:
+            是否成功关闭
+        """
+        project_path = self._get_project_path(org_id, project_id)
+        if project_path in self._rag_cache:
+            try:
+                self._rag_cache[project_path].close()
+                del self._rag_cache[project_path]
+                logger.info(f"Closed RAG instance for: {project_path}")
+                return True
+            except Exception as e:
+                logger.error(f"Error closing RAG instance: {e}")
+                return False
+        return False
+    
+    def close_all(self):
+        """关闭所有 RAG 实例"""
+        for project_path, rag in list(self._rag_cache.items()):
+            try:
+                rag.close()
+                logger.info(f"Closed RAG instance for: {project_path}")
+            except Exception as e:
+                logger.error(f"Error closing RAG instance for {project_path}: {e}")
+        self._rag_cache.clear()
+        logger.info("All RAG instances closed")
     
     def _create_auto_coder_args(self, project_path: str) -> AutoCoderArgs:
         """
@@ -262,21 +342,10 @@ class RAGService:
         logger.info(f"Searching memories in {project_path}")
         logger.info(f"Query: {query[:100]}...")
         
-        # 步骤3: 创建 AutoCoderArgs
-        auto_coder_args = self._create_auto_coder_args(project_path)
+        # 步骤3: 获取或创建 RAG 实例（使用缓存）
+        rag = self._get_or_create_rag(project_path)
         
-        # 步骤4: 初始化 LLM
-        llm = self._setup_llm()
-        
-        # 步骤5: 创建 RAG 实例（使用 LongContextRAG）
-        rag = LongContextRAG(
-            llm=llm,
-            args=auto_coder_args,
-            path=project_path,
-            tokenizer_path=self.config.tokenizer_path,
-        )
-        
-        # 步骤6: 执行查询
+        # 步骤4: 执行查询
         if only_contexts:
             # 只返回相关文档上下文
             request_query = json.dumps({
@@ -290,7 +359,7 @@ class RAGService:
         try:
             result_generator, contexts = rag.stream_chat_oai(conversations)
             
-            # 步骤7: 处理结果
+            # 步骤5: 处理结果
             return self._process_search_results(
                 result_generator, 
                 contexts, 
@@ -300,9 +369,6 @@ class RAGService:
         except Exception as e:
             logger.error(f"RAG 查询错误: {str(e)}")
             raise RuntimeError(f"RAG 查询错误: {str(e)}")
-        finally:
-            # 步骤8: 清理资源
-            rag.close()
     
     def search_memories_stream(
         self,
@@ -326,37 +392,26 @@ class RAGService:
         
         logger.info(f"Stream searching memories in {project_path}")
         
-        auto_coder_args = self._create_auto_coder_args(project_path)
-        llm = self._setup_llm()
-        
-        rag = LongContextRAG(
-            llm=llm,
-            args=auto_coder_args,
-            path=project_path,
-            tokenizer_path=self.config.tokenizer_path,
-        )
+        # 获取或创建 RAG 实例（使用缓存）
+        rag = self._get_or_create_rag(project_path)
         
         conversations = [{"role": "user", "content": query}]
         
-        try:
-            result_generator, contexts = rag.stream_chat_oai(conversations)
-            
-            for chunk, meta in result_generator:
-                metadata = {}
-                if meta is not None:
-                    metadata = {
-                        "input_tokens": getattr(meta, 'input_tokens_count', 0),
-                        "generated_tokens": getattr(meta, 'generated_tokens_count', 0),
-                        "reasoning_content": getattr(meta, 'reasoning_content', None),
-                        "finish_reason": getattr(meta, 'finish_reason', None),
-                    }
-                yield chunk, metadata
-            
-            # 最后返回上下文信息
-            yield "", {"contexts": contexts, "type": "final"}
-            
-        finally:
-            rag.close()
+        result_generator, contexts = rag.stream_chat_oai(conversations)
+        
+        for chunk, meta in result_generator:
+            metadata = {}
+            if meta is not None:
+                metadata = {
+                    "input_tokens": getattr(meta, 'input_tokens_count', 0),
+                    "generated_tokens": getattr(meta, 'generated_tokens_count', 0),
+                    "reasoning_content": getattr(meta, 'reasoning_content', None),
+                    "finish_reason": getattr(meta, 'finish_reason', None),
+                }
+            yield chunk, metadata
+        
+        # 最后返回上下文信息
+        yield "", {"contexts": contexts, "type": "final"}
     
     def _process_search_results(
         self,
