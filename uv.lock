@@ -281,7 +281,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "auto-coder", specifier = ">=0.1.296" },
+    { name = "auto-coder", specifier = ">=2.0.29" },
     { name = "httpx", marker = "extra == 'dev'", specifier = ">=0.24.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.0.0" },
     { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.21.0" },
